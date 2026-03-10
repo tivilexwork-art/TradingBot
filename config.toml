@@ -1,0 +1,12 @@
+[provider]
+default = "bybit"
+
+[bybit]
+api_key = "6L67OuUjqLmZ2YYVpH"
+api_secret = "cLWZLWDF4uAawUG06DnhNi4g9ivkzuN4SbHu"
+
+[iqoption]
+email = "avilchez826@gmail.com"
+password = "29714561John."
+# La integración con IQ Option es opcional y usa una API no oficial.
+# No se instala por defecto.

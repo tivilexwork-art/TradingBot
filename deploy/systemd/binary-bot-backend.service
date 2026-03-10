@@ -1,0 +1,21 @@
+[Unit]
+Description=Binary Analysis Bot Backend (Realtime Engine)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=ubuntu
+WorkingDirectory=/opt/binary_analysis_bot
+EnvironmentFile=/opt/binary_analysis_bot/.env
+ExecStart=/opt/binary_analysis_bot/.venv/bin/python app/backend_service.py
+Restart=always
+RestartSec=5
+TimeoutStopSec=20
+KillSignal=SIGINT
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
+

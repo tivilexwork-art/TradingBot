@@ -1,0 +1,11 @@
+[provider]
+default = "bybit"
+
+[bybit]
+api_key = ""
+api_secret = ""
+category = "spot" # spot | linear | inverse
+
+[iqoption]
+email = ""
+password = ""
