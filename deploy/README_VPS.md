@@ -27,6 +27,11 @@ Campos minimos:
 - `BOT_INTERVAL`
 - `UI_EXTERNAL_BACKEND=true`
 
+Si usaras IQ Option para minimizar latencia:
+- `IQOPTION_PREFER_STREAM=true`
+- `IQOPTION_POLL_INTERVAL_SEC=0.6`
+- `IQOPTION_ACTIVE_CACHE_TTL_SEC=300`
+
 ## 4) Instalar servicios systemd
 ```bash
 sudo cp deploy/systemd/binary-bot-backend.service /etc/systemd/system/
@@ -57,4 +62,3 @@ sudo systemctl restart binary-bot-ui
 - El backend escribe estado vivo en `STATE_PATH` (default `data/runtime_state.json`).
 - Streamlit en VPS debe usar `Use external backend state`.
 - IQ Option es adaptador no oficial y menos estable; usar reconexion y monitoreo.
-

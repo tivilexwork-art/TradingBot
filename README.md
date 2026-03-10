@@ -72,6 +72,12 @@ python -m pip install -r requirements-iqoption.txt
 
 Tambien puedes usar `config.toml` para valores base; `.env` tiene prioridad.
 
+### Tuning de latencia para IQ Option
+- `IQOPTION_PREFER_STREAM=true`: intenta stream de velas websocket interno del cliente.
+- `IQOPTION_POLL_INTERVAL_SEC=0.6`: fallback polling (sube a `0.8-1.0` si tu VPS se satura).
+- `IQOPTION_ACTIVE_CACHE_TTL_SEC=300`: evita refrescar metadata de activos en cada request.
+- `IQOPTION_ACCOUNT_TYPE=PRACTICE|REAL`.
+
 ## Ejecucion recomendada (desacoplada)
 ### 1) Backend realtime
 ```bash

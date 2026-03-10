@@ -23,9 +23,17 @@ def get_provider(name: str, config=None) -> MarketProvider:
         return BinanceProvider()
 
     if provider_name == "iqoption":
+        account_type = os.getenv("IQOPTION_ACCOUNT_TYPE", "PRACTICE")
+        prefer_stream = str(os.getenv("IQOPTION_PREFER_STREAM", "true")).strip().lower() in {"1", "true", "yes"}
+        poll_interval_sec = float(os.getenv("IQOPTION_POLL_INTERVAL_SEC", "0.6"))
+        active_cache_ttl = int(os.getenv("IQOPTION_ACTIVE_CACHE_TTL_SEC", "300"))
         return IQOptionProvider(
             email=getattr(config, "iqoption_email", None),
             password=getattr(config, "iqoption_password", None),
+            account_type=account_type,
+            prefer_realtime_stream=prefer_stream,
+            poll_interval_sec=poll_interval_sec,
+            active_cache_ttl_sec=active_cache_ttl,
         )
 
     raise ValueError(f"Unknown provider: {name}")
